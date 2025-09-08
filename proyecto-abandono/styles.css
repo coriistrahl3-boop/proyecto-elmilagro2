@@ -2,7 +2,7 @@
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background: #fad5fc;
+      background:#FFF1ED;
     }
 
     /* Barra superior */
@@ -10,22 +10,33 @@
       display: flex;
       justify-content: space-around;
       align-items: center;
-      background: #db79c6fd;
-      color: #fff;
+      background:#D9A48F;
+      color: #ffffff;
       padding: 15px;
+      border-bottom: 4px solid #000000;
     }
 
     header button {
-      background: #671acc;
-      color: #fff;
-      border: none;
-      padding: 10px 20px;
-      cursor: pointer;
-      border-radius: 5px;
-      font-family: "Epunda Slab", serif;
-   font-family: "Epunda Slab", serif;
+  background:  #6C5B7B;
+  color: #ffffff; /* mejor contraste con fondo oscuro */
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-family: "Epunda Slab", serif;
   font-optical-sizing: auto;
-    }
+  border-right: 10px solid #000000;
+  border-left: 10px solid #000000;
+  border-top: 5px solid #000000;
+  border-bottom: 5px solid #000000;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+  
+header button:hover {
+  transform: translateY(-5px); 
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3); 
+  background: #8162a0; 
+}
  
     /* Layout general */
     .container {
@@ -36,8 +47,8 @@
     /* Filtros */
     .filtros {
       width: 75px;
-      background: #db79c6fd;
-      border: 1px solid #ddd;
+      background: #d6bed1fd;
+      border: 10px solid #b8a5a5;
       padding: 15px;
       margin-right: 20px;
     }
@@ -59,47 +70,42 @@
       flex: 1;
     }
 
-    .card {
-      background: #8151a19a;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
-      padding: 15px;
-      text-align: center;
-    }
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+}
 
-    .card img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-      border-radius: 5px;
-      margin-bottom: 10px;
-    }
+/* Pseudo-elemento que simula el fondo */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: #8151a19a; /* tu color de fondo con transparencia */
+  z-index: 0;
+  transition: filter 0.3s ease;
+  border-radius: 8px;
+}
 
-    .card h4 {
-      margin: 5px 0;
-    }
+/* Hover: desenfoque del fondo */
+.card:hover::before {
+  filter: blur(5px);
+}
 
-    .card p {
-      margin: 3px 0;
-      font-size: 14px;
-    }
+/* Contenido por encima del pseudo-elemento */
+.card > * {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s ease; /* opcional, para que la tarjeta se mueva también */
+}
 
-    .card button {
-      margin-top: 10px;
-      background: #007bff;
-      color: white;
-      border: none;
-      padding: 5px 6px;
-      cursor: pointer;
-      border-radius: 3px;
-    }
-
-    .card iframe {
-  width: 200px;
-  height: 150px;
-  display: block;
-  margin: 10px auto;
-  border-radius: 10px;
+/* Efecto de levantar la tarjeta al hover */
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
 }

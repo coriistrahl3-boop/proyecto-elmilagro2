@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Animales Perdidos</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 </head>
 <body>
 
   <!-- Barra superior -->
   <header>
-    <button><b>ENCONTRÉ UN ANIMAL</b></button>
+    <button ><b>ENCONTRÉ UN ANIMAL</b></button>
     <button><b>PERDÍ MI ANIMAL</b></button>
     <button><b>MAPA</b></button>
   </header>
@@ -65,6 +67,28 @@
 
     </section>
   </div>
+  <script>
+  
+  var map = L.map('map').setView([-32.95, -60.65], 13);
+
+  // Capa de OpenStreetMap
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  // Datos de ejemplo de animales (lat, lon y mensaje)
+  var animales = [
+    {lat: -32.95, lon: -60.65, mensaje: "Perro perdido - Toby"},
+    {lat: -32.96, lon: -60.66, mensaje: "Gato encontrado - Mia"},
+    {lat: -32.94, lon: -60.64, mensaje: "Perro perdido - Max"}
+  ];
+
+  // Agregar marcadores dinámicos
+  animales.forEach(function(a){
+    L.marker([a.lat, a.lon]).addTo(map)
+      .bindPopup("<b>" + a.mensaje + "</b>");
+  });
+</script>
 
 </body>
 </html>
