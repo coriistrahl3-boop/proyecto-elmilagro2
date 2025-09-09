@@ -15,7 +15,10 @@
       padding: 15px;
       border-bottom: 4px solid #000000;
     }
-
+a{
+  text-decoration: none;
+  color: white;
+}
     header button {
   background:  #6C5B7B;
   color: #ffffff; /* mejor contraste con fondo oscuro */
