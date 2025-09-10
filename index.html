@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animales Perdidos</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <header>
+    <button>ENCONTRÉ UN ANIMAL</button>
+    <button><a href="perdi.html">PERDÍ MI ANIMAL</button></a>
+    <button>MAPA</button>
+  </header>
+
+  <!-- Contenido principal -->
+  <div class="container">
+
+    <!-- Filtros -->
+    <aside class="filtros">
+      <h3>Filtros</h3>
+      <label><input type="checkbox"> Zona</label>
+      <label><input type="checkbox"> Raza</label>
+      <label><input type="checkbox"> Perro</label>
+      <label><input type="checkbox"> Gato</label>
+      <label><input type="checkbox"> Otro</label>
+    </aside>
+
+    <!-- Cards -->
+    <section class="cards">
+
+      <div class="card">
+        <img src="imagenes/perro.jpeg" alt="Foto del animal">
+        <h4>Nombre: Toby</h4>
+        <p>Tipo: Perro</p>
+        <p>ZONA: Rosario</p>
+       <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d107049.19378528933!2d-60.77765348869158!3d-33.02256043872603!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95b7a85cc7f437c3%3A0x431106d9b412969c!2sVilla%20Gdor.%20Galvez%2C%20Santa%20Fe!5e0!3m2!1ses!2sar!4v1756949887331!5m2!1ses!2sar" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+      <div class="card">
+        <img src="imagenes/perro.jpeg" alt="Foto del animal">
+        <h4>Nombre: Toby</h4>
+        <p>Tipo: Perro</p>
+        <p>ZONA: Rosario</p>
+       <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d107049.19378528933!2d-60.77765348869158!3d-33.02256043872603!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95b7a85cc7f437c3%3A0x431106d9b412969c!2sVilla%20Gdor.%20Galvez%2C%20Santa%20Fe!5e0!3m2!1ses!2sar!4v1756949887331!5m2!1ses!2sar" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+      <div class="card">
+        <img src="imagenes/perro.jpeg" alt="Foto del animal">
+        <h4>Nombre: Toby</h4>
+        <p>Tipo: Perro</p>
+        <p>ZONA: Rosario</p>
+       <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d107049.19378528933!2d-60.77765348869158!3d-33.02256043872603!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95b7a85cc7f437c3%3A0x431106d9b412969c!2sVilla%20Gdor.%20Galvez%2C%20Santa%20Fe!5e0!3m2!1ses!2sar!4v1756949887331!5m2!1ses!2sar" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+            <div class="card">
+        <img src="imagenes/perro.jpeg" alt="Foto del animal">
+        <h4>Nombre: Toby</h4>
+        <p>Tipo: Perro</p>
+        <p>ZONA: Rosario</p>
+       <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d107049.19378528933!2d-60.77765348869158!3d-33.02256043872603!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95b7a85cc7f437c3%3A0x431106d9b412969c!2sVilla%20Gdor.%20Galvez%2C%20Santa%20Fe!5e0!3m2!1ses!2sar!4v1756949887331!5m2!1ses!2sar" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+    </section>
+  </div>
+  <script>
+  
+  var map = L.map('map').setView([-32.95, -60.65], 13);
+
+  // Capa de OpenStreetMap
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  // Datos de ejemplo de animales (lat, lon y mensaje)
+  var animales = [
+    {lat: -32.95, lon: -60.65, mensaje: "Perro perdido - Toby"},
+    {lat: -32.96, lon: -60.66, mensaje: "Gato encontrado - Mia"},
+    {lat: -32.94, lon: -60.64, mensaje: "Perro perdido - Max"}
+  ];
+
+  // Agregar marcadores dinámicos
+  animales.forEach(function(a){
+    L.marker([a.lat, a.lon]).addTo(map)
+      .bindPopup("<b>" + a.mensaje + "</b>");
+  });
+</script>
+
+</body>
+</html>
