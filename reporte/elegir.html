@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+      .logo {
+        display: flex;
+        align-items: center;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        font-size: 1.7rem;
+        font-weight: bold;
+        color: #6d48c5;
+        letter-spacing: 1px;
+        gap: 10px;
+        margin: 30px auto 10px auto;
+        justify-content: center;
+      }
+      .paw-icon {
+        font-size: 2rem;
+        color: #23b4f7d0;
+        margin-right: 8px;
+      }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+      <span class="paw-icon">🐾</span>
+      <span>Operación Patitas</span>
+    </div>
+    <div class="user">Bienvenido, correo</div>
+</header>
+
+<main>
+    <h1>Ayudemos a reunir a las mascotas con su familia</h1>
+    <p>Reporta animales perdidos o encontrados. Hagamos la diferencia en la vida de estos animales.</p>
+</main>
+<div class="cards">
+      <!-- Tarjeta 1 -->
+      <div class="card">
+        <div class="card-icon">➕</div>
+        <h3>REPORTAR MASCOTA</h3>
+        <p>¿Perdiste tu mascota o encontraste una? Crea un reporte para ayudar a reunir familias.</p>
+        <a href="../perdiform.html" class="btn btn-report">CREAR REPORTE</a>
+      </div>
+
+      <!-- Tarjeta 2 -->
+      <div class="card">
+        <div class="card-icon">🔍</div>
+        <h3>BUSCAR MASCOTAS</h3>
+        <p>Explora los reportes de mascotas perdidas y encontradas en tu área.</p>
+        <a href="encontre.html" class="btn btn-search">VER REPORTES</a>
+      </div>
+<script>
+const form = document.getElementById('formEncontrado');
+const mensaje = document.getElementById('mensaje_encontrado');
+
+form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const formData = new FormData(form);
+
+    fetch('../back/registrar-encontrado.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(res => res.text())
+    .then(data => {
+        mensaje.textContent = data.replace("✅", "").replace("❌", "").trim();
+        mensaje.style.color = data.includes("✅") ? "green" : "red";
+        if(data.includes("✅")) form.reset();
+    })
+    .catch(() => {
+        mensaje.textContent = "Ocurrió un error";
+        mensaje.style.color = "red";
+    });
+});
+</script>
+</body>
+</html>

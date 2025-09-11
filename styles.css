@@ -1,114 +1,107 @@
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background:#FFF1ED;
-    }
-
-    /* Barra superior */
-    header {
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      background:#D9A48F;
-      color: #ffffff;
-      padding: 15px;
-      border-bottom: 4px solid #000000;
-    }
-a{
-  text-decoration: none;
-  color: white;
+.logo {
+    display: flex;
+    align-items: center;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 1.7rem;
+    font-weight: bold;
+    color: #6d48c5;
+    letter-spacing: 1px;
+    gap: 10px;
+    margin: 30px auto 10px auto;
+    justify-content: center;
 }
-    header button {
-  background:  #6C5B7B;
-  color: #ffffff; /* mejor contraste con fondo oscuro */
-  border: none;
-  padding: 10px 20px;
-  cursor: pointer;
-  border-radius: 5px;
-  font-family: "Epunda Slab", serif;
-  font-optical-sizing: auto;
-  border-right: 10px solid #000000;
-  border-left: 10px solid #000000;
-  border-top: 5px solid #000000;
-  border-bottom: 5px solid #000000;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+
+.paw-icon {
+    font-size: 2rem;
+    color: #23b4f7d0;
+    margin-right: 5px;
 }
-  
-header button:hover {
-  transform: translateY(-5px); 
-  box-shadow: 0 6px 12px rgba(0,0,0,0.3); 
-  background: #8162a0; 
+
+/* Fondo */
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #e0e7ff 0%, #f8fafc 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
 }
- 
-    /* Layout general */
-    .container {
-      display: flex;
-      margin: 20px;
-    }
 
-    /* Filtros */
-    .filtros {
-      width: 75px;
-      background: #d6bed1fd;
-      border: 10px solid #b8a5a5;
-      padding: 15px;
-      margin-right: 20px;
-    }
+/* Títulos y textos */
+h1 {
+    text-align: center;
+    color: #6d48c5;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-size: 2.2rem;
+}
 
-    .filtros h3 {
-      margin-top: 0;
-    }
+p {
+    text-align: center;
+    color: #23b4f7d0;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
 
-    .filtros label {
-      display: block;
-      margin: 8px 0;
-    }
-
-    /* Tarjetas */
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 20px;
-      flex: 1;
-    }
+/* Tarjetas de animales */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 35px;
+    margin: 0 auto 40px auto;
+    max-width: 1100px;
+}
 
 .card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 8px;
-  padding: 15px;
-  text-align: center;
-  box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 24px #6d48c533;
+    border: 2px solid #23b4f7d0;
+    width: 300px;
+    padding: 25px 20px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
-/* Pseudo-elemento que simula el fondo */
-.card::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%;
-  height: 100%;
-  background: #8151a19a; /* tu color de fondo con transparencia */
-  z-index: 0;
-  transition: filter 0.3s ease;
-  border-radius: 8px;
-}
-
-/* Hover: desenfoque del fondo */
-.card:hover::before {
-  filter: blur(5px);
-}
-
-/* Contenido por encima del pseudo-elemento */
-.card > * {
-  position: relative;
-  z-index: 1;
-  transition: transform 0.3s ease; /* opcional, para que la tarjeta se mueva también */
-}
-
-/* Efecto de levantar la tarjeta al hover */
 .card:hover {
-  transform: scale(1.05);
-  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 12px 32px #6d48c577;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    object-fit: cover;
+    height: 180px;
+    background: #f3f3f3;
+}
+
+.card h3 {
+    color: #6d48c5;
+    margin: 8px 0 5px 0;
+    font-size: 1.2rem;
+}
+
+.card p {
+    color: #333;
+    margin: 2px 0;
+    font-size: 1rem;
+    text-align: left;
+    width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .cards {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+    }
+    .card {
+        width: 90vw;
+        max-width: 350px;
+    }
 }

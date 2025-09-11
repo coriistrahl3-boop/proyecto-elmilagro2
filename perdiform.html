@@ -5,15 +5,15 @@
    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Perdi mi animal</title>
+    <link rel="stylesheet" href="reporte/style.css">
 </head>
 <body>
     <section id="perdi">
   <h2>Perdí mi Animal</h2>
   <p>Completá el formulario para registrar a tu mascota perdida.</p>
 
-  <form id="formPerdido">
+<form id="formPerdido" enctype="multipart/form-data">
     <label for="nombre">Nombre del animal:</label>
     <input type="text" id="nombre" name="nombre" required>
 
@@ -25,17 +25,23 @@
       <option value="Otro">Otro</option>
     </select>
 
+    <label for="foto">Foto del animal:</label>
+    <input type="file" id="foto" name="foto" accept="image/*" required>
+
     <label for="raza">Raza:</label>
     <input type="text" id="raza" name="raza">
 
     <label for="zona">Zona donde se perdió:</label>
     <input type="text" id="zona" name="zona" required>
 
+    <label for="telefono_encontrado">Teléfono de contacto:</label>
+    <input type="tel" id="telefono_encontrado" name="telefono_encontrado" pattern="[0-9+\s\-()]{7,}" placeholder="Ej: 1123456789" required>
+
     <label for="descripcion">Descripción adicional:</label>
     <textarea id="descripcion" name="descripcion" rows="4"></textarea>
 
     <button type="submit">Registrar Animal Perdido</button>
-  </form>
+</form>
 
   <div id="mensaje" style="margin-top:15px; color:green;"></div>
 </section>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encontré un Animal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section id="encontre">
+  <h2>Encontré un Animal</h2>
+  <p>Completá el formulario para reportar un animal encontrado.</p>
+
+  <form id="formEncontrado" enctype="multipart/form-data">
+    <label for="nombre_encontrado">Nombre (si lo sabes):</label>
+    <input type="text" id="nombre_encontrado" name="nombre_encontrado">
+
+    <label for="tipo_encontrado">Tipo de animal:</label>
+    <select id="tipo_encontrado" name="tipo_encontrado" required>
+      <option value="">Seleccioná</option>
+      <option value="Perro">Perro</option>
+      <option value="Gato">Gato</option>
+      <option value="Otro">Otro</option>
+    </select>
+
+    <label for="foto_encontrado">Foto del animal:</label>
+    <input type="file" id="foto_encontrado" name="foto_encontrado" accept="image/*" required>
+
+    <label for="raza_encontrado">Raza (si la sabes):</label>
+    <input type="text" id="raza_encontrado" name="raza_encontrado">
+
+    <label for="zona_encontrado">Zona donde lo encontraste:</label>
+    <input type="text" id="zona_encontrado" name="zona_encontrado" required>
+
+    <label for="telefono_encontrado">Teléfono de contacto:</label>
+    <input type="tel" id="telefono_encontrado" name="telefono_encontrado" pattern="[0-9+\s\-()]{7,}" placeholder="Ej: 1123456789" required>
+
+
+    <label for="descripcion_encontrado">Descripción adicional:</label>
+    <textarea id="descripcion_encontrado" name="descripcion_encontrado" rows="4"></textarea>
+
+    <button type="submit">Registrar Animal Encontrado</button>
+  </form>
+
+  <div id="mensaje_encontrado" style="margin-top:15px; color:green;"></div>
+</section>
+</body>
+</html>

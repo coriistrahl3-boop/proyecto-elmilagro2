@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animales Perdidos</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+
+<div class="logo">
+  <span class="paw-icon">🐾</span>
+  <span>Operación Patitas</span>
+</div>
+
+  <main>
+    <h1>Animales Encontrados</h1>
+    <p>"¡Buenas noticias! Estas mascotas fueron encontradas. Si reconoces a alguna, avísale a su familia para que puedan reunirse pronto."</p>
+    <div class="cards" id="lista-animales">
+      <!-- Ejemplo de animal perdido -->
+      <div class="card">
+        <img src="../imagenes/perrolabrador.jpeg" alt="Perro encontrado" style="width:100%; border-radius:10px; margin-bottom:10px;">
+        <h3>Nombre: Rocky</h3>
+        <p><strong>Tipo:</strong> Perro</p>
+        <p><strong>Raza:</strong> Salchicha</p>
+        <p><strong>Zona:</strong> Barrio Norte</p>
+        <p><strong>Descripción:</strong> Muy amigable, lo encontré explorando el parque.</p>
+      </div>
+      <div class="card">
+        <img src="../imagenes/gatosiames.jpeg" alt="Gato encontrado" style="width:100%; border-radius:10px; margin-bottom:10px;">
+        <h3>Nombre: Mishi</h3>
+        <p><strong>Tipo:</strong> Gato</p>
+        <p><strong>Raza:</strong> Persa</p>
+        <p><strong>Zona:</strong> Parque Sur</p>
+        <p><strong>Descripción:</strong> Lo encontré en el patio de mi casa.</p>
+      </div>
+      <!-- Puedes agregar más tarjetas aquí -->
+    </div>
+  </main>
+  <script>
+const form = document.getElementById('formEncontrado');
+const mensaje = document.getElementById('mensaje_encontrado');
+
+form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const formData = new FormData(form);
+
+    fetch('../back/registrar-encontrado.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(res => res.text())
+    .then(data => {
+        mensaje.textContent = data.replace("✅", "").replace("❌", "").trim();
+        mensaje.style.color = data.includes("✅") ? "green" : "red";
+        if(data.includes("✅")) form.reset();
+    })
+    .catch(() => {
+        mensaje.textContent = "Ocurrió un error";
+        mensaje.style.color = "red";
+    });
+});
+</script>
+
+</body>
+</html>

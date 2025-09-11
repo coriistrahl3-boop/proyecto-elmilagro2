@@ -1,5 +1,5 @@
 <?php
-require_once("conexion.php"); // acá tenés tu conexión a la base de datos
+require_once("conexion.php"); // Conexión a la base de datos
 
 $email = $_POST['email'];
 $password = $_POST['password'];
@@ -20,10 +20,9 @@ if ($result->num_rows === 1) {
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['user_name'] = $user['name'];
 
-        echo "✅ Bienvenido " . $user['name'];
-        // Podés redirigir a un panel
-        // header("Location: ../dashboard.php");
-        // exit;
+        // Redirigir al HTML después de iniciar sesión
+        header("Location: ../reporte/elegir.html");
+        exit;
     } else {
         echo "❌ Contraseña incorrecta";
     }

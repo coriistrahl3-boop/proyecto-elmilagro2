@@ -1,0 +1,237 @@
+body, header {
+    margin: 0;
+    padding: 0;
+    background-image: url('proyecto-abandono/imagenes/fondopatitas.jpeg');
+}
+body {
+    background-image: url('../imagenes/fondopatitas.jpeg'); /* Ajusta la ruta si es necesario */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 10px;
+    border-bottom: 1px solid #7432aa;
+    background-color: #00d9ff;
+}
+
+h2 {
+    text-align: center;
+    padding: 10px 5px;
+}
+
+p {
+    text-align: center;
+    padding: 10px 5px;
+}
+h1 {
+    text-align: center;
+    padding: 10px 5px;
+}
+
+#p1 {
+    text-align: center;
+    padding: 0px 5px 20px 5px;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+main h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #23b4f7d0;
+}
+
+main p {
+    font-size: 1.1rem;
+    color: #1c7699d0;
+    margin-bottom: 40px;
+}
+
+
+.cards {
+    display:flex;
+    justify-content:center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: #faefefd7;
+    border-radius: 15px;
+    padding: 50px 70px;
+    width: 280px;
+    box-shadow: 0 10px 20px rgb(0, 0, 0);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    text-align: center;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px #7e10d8d5;
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: #6b3e00;
+}
+
+.card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.card p {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 20px;
+}
+/*botones*/
+.btn {
+    display: inline-block;
+    padding: 12px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+    color: rgb(0, 0, 0);
+    transition: background 0.2s ease;
+}
+
+.btn-report {
+    background-color: #5bccb9d0;
+}
+
+.btn-report:hover {
+    background-color: #5bccb9d0;
+}
+
+.btn-search {
+    background-color: #6d48c5;
+}
+
+.btn-search:hover {
+    background-color: #6d48c5;
+}
+
+#perdi {
+    max-width: 400px;
+    margin: 40px auto;
+    background: #f8f8ffcc;
+    padding: 30px 25px 20px 25px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.13);
+}
+
+#perdi h2 {
+    text-align: center;
+    color: #23b4f7d0;
+    margin-bottom: 10px;
+}
+
+#perdi p {
+    text-align: center;
+    color: #1c7699d0;
+    margin-bottom: 25px;
+}
+
+#formPerdido {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#formPerdido label {
+    font-weight: 500;
+    margin-bottom: 3px;
+    color: #333;
+}
+
+#formPerdido input,
+#formPerdido select,
+#formPerdido textarea {
+    padding: 8px 10px;
+    border: 1px solid #bdbdbd;
+    border-radius: 6px;
+    font-size: 1rem;
+    background: #fff;
+    resize: vertical;
+}
+
+#formPerdido button {
+    margin-top: 10px;
+    padding: 12px;
+    background: #5bccb9d0;
+    color: #222;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#formPerdido button:hover {
+    background: #6c2aa1d5;
+    color: #24e4c4d0;
+}
+
+#encontre {
+    max-width: 400px;
+    margin: 40px auto;
+    background: #f8f8ffcc;
+    padding: 30px 25px 20px 25px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.13);
+}
+#encontre h2 {
+    text-align: center;
+    color: #7e10d8d5;
+    margin-bottom: 10px;
+}
+#encontre p {
+    text-align: center;
+    color: #9454c9d5;
+    margin-bottom: 25px;
+}
+#formEncontrado {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+#formEncontrado label {
+    font-weight: 500;
+    margin-bottom: 3px;
+    color: #333;
+}
+#formEncontrado input,
+#formEncontrado select,
+#formEncontrado textarea {
+    padding: 8px 10px;
+    border: 1px solid #bdbdbd;
+    border-radius: 6px;
+    font-size: 1rem;
+    background: #fff;
+    resize: vertical;
+}
+#formEncontrado button {
+    margin-top: 10px;
+    padding: 12px;
+    background: #8556acd5;
+    color: #222;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+#formEncontrado button:hover {
+    background: #23b4f7d0;
+    color: #7e10d8d5;
+}
